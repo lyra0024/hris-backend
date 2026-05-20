@@ -1,0 +1,202 @@
+{
+  "info": {
+    "_postman_id": "hris-employee-api",
+    "name": "HRIS Employee Registration API",
+    "description": "Laravel REST API for the Sloggate HRIS practical test.\n\nSetup:\n1. Run `php artisan serve` in hris-backend\n2. Import HRIS-API.postman_environment.json\n3. Select environment **HRIS Local**\n\nBase URL variable: {{baseUrl}} = http://localhost:8000/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8000/api"
+    },
+    {
+      "key": "employeeId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Master Data",
+      "item": [
+        {
+          "name": "List Departments",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/departments"
+          }
+        },
+        {
+          "name": "List Designations",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/designations"
+          }
+        },
+        {
+          "name": "List Employment Types",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/employment-types"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Employees",
+      "item": [
+        {
+          "name": "List Employees",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{baseUrl}}/employees?page=1",
+              "host": ["{{baseUrl}}"],
+              "path": ["employees"],
+              "query": [
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "department_id",
+                  "value": "2",
+                  "disabled": true
+                },
+                {
+                  "key": "designation_id",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "employment_type_id",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "status",
+                  "value": "active",
+                  "disabled": true
+                },
+                {
+                  "key": "page",
+                  "value": "1"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Employee",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/employees/{{employeeId}}"
+          }
+        },
+        {
+          "name": "Create Employee",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const json = pm.response.json();",
+                  "  if (json.data && json.data.id) {",
+                  "    pm.collectionVariables.set('employeeId', String(json.data.id));",
+                  "    pm.environment.set('employeeId', String(json.data.id));",
+                  "  }",
+                  "}"
+                ],
+                "type": "text/javascript"
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"email\": \"jane.doe.postman@example.com\",\n  \"phone_number\": \"0771234567\",\n  \"gender\": \"female\",\n  \"date_of_birth\": \"1995-06-15\",\n  \"department_id\": 2,\n  \"designation_id\": 1,\n  \"employment_type_id\": 1,\n  \"joining_date\": \"2024-01-10\",\n  \"status\": \"active\",\n  \"profile_photo\": null,\n  \"address\": \"123 Main Street, Colombo\",\n  \"emergency_contact_name\": \"John Doe\",\n  \"emergency_contact_number\": \"0779876543\"\n}"
+            },
+            "url": "{{baseUrl}}/employees"
+          }
+        },
+        {
+          "name": "Update Employee",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"first_name\": \"Jane\",\n  \"last_name\": \"Doe\",\n  \"email\": \"jane.doe.postman@example.com\",\n  \"phone_number\": \"0771234567\",\n  \"gender\": \"female\",\n  \"date_of_birth\": \"1995-06-15\",\n  \"department_id\": 2,\n  \"designation_id\": 1,\n  \"employment_type_id\": 1,\n  \"joining_date\": \"2024-01-10\",\n  \"status\": \"active\",\n  \"profile_photo\": null,\n  \"address\": \"123 Main Street, Colombo\",\n  \"emergency_contact_name\": \"John Doe\",\n  \"emergency_contact_number\": \"0779876543\"\n}"
+            },
+            "url": "{{baseUrl}}/employees/{{employeeId}}"
+          }
+        },
+        {
+          "name": "Delete Employee (Soft)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": "{{baseUrl}}/employees/{{employeeId}}"
+          }
+        }
+      ]
+    }
+  ]
+}
